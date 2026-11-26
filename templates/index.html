@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Gnapika Kota - Cybersecurity student, technology enthusiast and aspiring software developer. Explore my skills, projects, education and experience.">
+
+    <meta name="keywords" content="Gnapika Kota, Cybersecurity Student, Python, Web Development, Software Development, Portfolio">
+
+    <meta name="author" content="Gnapika Kota">
+    <meta name="theme-color" content="#0b0615">
+
+    <title>Gnapika Kota | Cybersecurity Student & Developer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Accessibility: Skip Navigation -->
+    <a href="#main-content" class="skip-link">
+        Skip to content
+    </a>
+
+    <!-- Mouse Glow -->
+    <div class="mouse-glow" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="header">
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="#home" class="logo" aria-label="Gnapika home">
+                Gnapika<span>.</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-greeting">Hello, I'm</p>
+
+                <h1>Gnapika Kota</h1>
+
+                <h2>
+                    <span id="typing-text">
+                        Cybersecurity Student
+                    </span>
+                </h2>
+
+                <p>
+                    I am a passionate B.Tech student specializing in
+                    Cybersecurity. I enjoy learning new technologies,
+                    developing applications, and exploring the world
+                    of cybersecurity.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="btn">
+                        View My Work
+                    </a>
+
+                    <a href="{{ url_for('static', filename='files/Gnapika_Kota_Resume.pdf') }}"
+                       class="btn btn-outline"
+                       download="Gnapika_Kota_Resume.pdf">
+                        Download Resume
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/profile.jpg') }}"
+                    alt="Portrait of Gnapika Kota"
+                    width="300"
+                    height="300"
+                    fetchpriority="high"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="about section" id="about">
+
+            <div class="section-heading">
+
+                <h2>About <span>Me</span></h2>
+
+                <p class="section-subtitle">
+                    A little introduction about me
+                </p>
+
+            </div>
+
+            <div class="about-content">
+
+                <p>
+                    Hello! I'm Gnapika Kota, a B.Tech student specializing
+                    in Cybersecurity at Geethanjali Institute of Science
+                    and Technology.
+                </p>
+
+                <p>
+                    I am passionate about technology, programming,
+                    cybersecurity, and software development. Through
+                    academic projects, internships, and practical learning,
+                    I am continuously improving my technical knowledge
+                    and problem-solving skills.
+                </p>
+
+                <p>
+                    I believe in continuous learning, accepting challenges,
+                    and improving myself every day. My goal is to build a
+                    successful career in the technology industry and
+                    contribute to meaningful projects.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skills Section -->
+        <section class="skills section" id="skills">
+
+            <div class="section-heading">
+
+                <h2>My <span>Skills</span></h2>
+
+                <p class="section-subtitle">
+                    Technologies and areas I am learning
+                </p>
+
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+
+                    <h3>Programming</h3>
+
+                    <p>Python</p>
+                    <p>Java</p>
+                    <p>C++</p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3>Web Development</h3>
+
+                    <p>HTML</p>
+                    <p>CSS</p>
+                    <p>JavaScript</p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3>Cybersecurity</h3>
+
+                    <p>Cybersecurity Fundamentals</p>
+                    <p>Networking Basics</p>
+                    <p>Linux Basics</p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <h3>Tools</h3>
+
+                    <p>Git</p>
+                    <p>GitHub</p>
+                    <p>VS Code</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Projects Section -->
+        <section class="projects section" id="projects">
+
+            <div class="section-heading">
+
+                <h2>My <span>Projects</span></h2>
+
+                <p class="section-subtitle">
+                    Some projects I have worked on
+                </p>
+
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+
+                    <span class="project-number">01</span>
+
+                    <h3>AI Interview Preparation Platform</h3>
+
+                    <p>
+                        An AI-powered platform designed to help students
+                        prepare for interviews through interview practice
+                        and preparation features. The platform aims to
+                        support students in improving their interview
+                        readiness.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Artificial Intelligence</span>
+                        <span>Web Development</span>
+                        <span>Interview Preparation</span>
+
+                    </div>
+
+                </article>
+
+
+                <article class="project-card">
+
+                    <span class="project-number">02</span>
+
+                    <h3>Hospital Management System</h3>
+
+                    <p>
+                        A hospital management application designed to
+                        organize hospital-related information and
+                        support the management of hospital activities.
+                        It focuses on providing a structured way to
+                        manage hospital information.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Web Application</span>
+                        <span>Database</span>
+                        <span>Management System</span>
+
+                    </div>
+
+                </article>
+
+
+                <article class="project-card">
+
+                    <span class="project-number">03</span>
+
+                    <h3>VisionGuide - Indoor Navigation</h3>
+
+                    <p>
+                        An indoor navigation solution designed to help
+                        visually impaired people navigate indoor
+                        environments more independently. The project
+                        focuses on accessibility and assistive technology.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Accessibility</span>
+                        <span>Indoor Navigation</span>
+                        <span>Assistive Technology</span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Education Section -->
+        <section class="education section" id="education">
+
+            <div class="section-heading">
+
+                <h2>My <span>Education</span></h2>
+
+                <p class="section-subtitle">
+                    My academic journey
+                </p>
+
+            </div>
+
+            <div class="education-timeline">
+
+                <article class="education-card">
+
+                    <span class="education-year">
+                        2023 – 2027
+                    </span>
+
+                    <h3>Bachelor of Technology (B.Tech)</h3>
+
+                    <h4>Geethanjali Institute of Science and Technology</h4>
+
+                    <p>
+                        Computer Science and Engineering – Cybersecurity
+                    </p>
+
+                    <span class="education-status">
+                        Currently Pursuing
+                    </span>
+
+                </article>
+
+
+                <article class="education-card">
+
+                    <span class="education-year">
+                        2021 – 2023
+                    </span>
+
+                    <h3>Intermediate</h3>
+
+                    <h4>Sri Chaitanya Girls Junior College</h4>
+
+                    <p>Intermediate Education</p>
+
+                    <span class="education-status">
+                        Completed
+                    </span>
+
+                </article>
+
+
+                <article class="education-card">
+
+                    <span class="education-year">
+                        2020 – 2021
+                    </span>
+
+                    <h3>Secondary School Certificate (SSC)</h3>
+
+                    <h4>Sri Chaitanya EM High School</h4>
+
+                    <p>Secondary School Education</p>
+
+                    <span class="education-status">
+                        Completed
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Certifications Section -->
+        <section class="certifications section" id="certifications">
+
+            <div class="section-heading">
+
+                <h2>My <span>Certifications</span></h2>
+
+                <p class="section-subtitle">
+                    Internships, training and professional learning
+                </p>
+
+            </div>
+
+            <div class="certification-grid">
+
+                <article class="certification-card">
+
+                    <div class="certificate-icon" aria-hidden="true">
+                        🐍
+                    </div>
+
+                    <h3>Python Programming Internship</h3>
+
+                    <p class="certification-provider">
+                        InternNova
+                    </p>
+
+                    <p>
+                        Python programming internship experience
+                        and practical learning.
+                    </p>
+
+                </article>
+
+
+                <article class="certification-card">
+
+                    <div class="certificate-icon" aria-hidden="true">
+                        🔐
+                    </div>
+
+                    <h3>Cybersecurity Internship</h3>
+
+                    <p class="certification-provider">
+                        Vaultsphere AI Technologies
+                    </p>
+
+                    <p>
+                        Cybersecurity networking and Linux operations.
+                    </p>
+
+                </article>
+
+
+                <article class="certification-card">
+
+                    <div class="certificate-icon" aria-hidden="true">
+                        💻
+                    </div>
+
+                    <h3>Web Development Internship</h3>
+
+                    <p class="certification-provider">
+                        Micro Information Technology Services
+                    </p>
+
+                    <p>
+                        Web development training and practical projects.
+                    </p>
+
+                </article>
+
+
+                <article class="certification-card">
+
+                    <div class="certificate-icon" aria-hidden="true">
+                        🌐
+                    </div>
+
+                    <h3>Internet of Things</h3>
+
+                    <p class="certification-provider">
+                        NPTEL
+                    </p>
+
+                    <p>
+                        Learning and training in Internet of Things.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contact">
+
+            <div class="section-heading">
+
+                <h2>Contact <span>Me</span></h2>
+
+                <p class="section-subtitle">
+                    Let's connect and work together
+                </p>
+
+            </div>
+
+            <div class="contact-content">
+
+                <!-- Contact Information -->
+                <div class="contact-info">
+
+                    <h3>Get In Touch</h3>
+
+                    <p>
+                        Feel free to contact me for internships,
+                        opportunities, collaborations, or
+                        professional connections.
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+
+                        <a href="mailto:gnapikakota@gmail.com">
+                            gnapikakota@gmail.com
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>LinkedIn:</strong>
+
+                        <a href="https://www.linkedin.com/in/gnapika-kota/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visit My LinkedIn
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>GitHub:</strong>
+
+                        <a href="https://github.com/gnapikakota-dotcom"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visit My GitHub
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <!-- Contact Form -->
+                <form class="contact-form"
+                      action="/contact"
+                      method="POST">
+
+                    <label class="visually-hidden" for="contact-name">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-name"
+                        name="name"
+                        placeholder="Your Name"
+                        autocomplete="name"
+                        maxlength="100"
+                        required
+                    >
+
+
+                    <label class="visually-hidden" for="contact-email">
+                        Your Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        placeholder="Your Email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+
+
+                    <label class="visually-hidden" for="contact-subject">
+                        Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-subject"
+                        name="subject"
+                        placeholder="Subject"
+                        maxlength="150"
+                    >
+
+
+                    <label class="visually-hidden" for="contact-message">
+                        Your Message
+                    </label>
+
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        rows="6"
+                        placeholder="Write your message..."
+                        maxlength="5000"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Back to Top Button -->
+    <button
+        id="backToTop"
+        type="button"
+        title="Back to Top"
+        aria-label="Scroll back to top"
+    >
+        ↑
+    </button>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-social">
+
+            <a href="https://www.linkedin.com/in/gnapika-kota/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <a href="https://github.com/gnapikakota-dotcom"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="mailto:gnapikakota@gmail.com">
+                Email
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 Gnapika Kota. All Rights Reserved.
+        </p>
+
+        <a href="#home">
+            Back to Top ↑
+        </a>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>

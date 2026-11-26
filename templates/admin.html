@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Admin Dashboard | Gnapika Kota</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <nav class="navbar">
+            <h2 class="logo">Gnapika<span>.</span></h2>
+
+            <div class="admin-nav-actions">
+                <a href="/" class="btn">Back to Portfolio</a>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="btn admin-logout">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="admin-heading">
+            <div>
+                <p class="admin-eyebrow">PORTFOLIO MANAGEMENT</p>
+                <h1>Admin <span>Dashboard</span></h1>
+                <p>Manage messages received through your portfolio.</p>
+            </div>
+        </div>
+
+        <!-- Flash notifications -->
+        {% with alerts = get_flashed_messages(with_categories=true) %}
+            {% if alerts %}
+                <div class="admin-alerts" aria-live="polite">
+                    {% for category, message in alerts %}
+                        <div class="admin-alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Statistics -->
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <span>Total Messages</span>
+                <strong>{{ total_messages }}</strong>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Matching Results</span>
+                <strong>{{ messages|length }}</strong>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <section class="admin-messages-section">
+
+            <div class="admin-section-heading">
+                <h2>Received Messages</h2>
+                <p>Search by name, email, or subject.</p>
+            </div>
+
+            <form action="{{ url_for('admin') }}"
+                  method="GET"
+                  class="admin-search">
+
+                <input
+                    type="search"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search messages..."
+                    aria-label="Search messages">
+
+                <button type="submit" class="btn">
+                    Search
+                </button>
+
+                {% if search %}
+                    <a href="{{ url_for('admin') }}"
+                       class="admin-clear-search">
+                        Clear
+                    </a>
+                {% endif %}
+            </form>
+
+            <!-- Message cards -->
+            <div class="admin-container">
+
+                {% if messages %}
+
+                    {% for msg in messages %}
+
+                        <article class="admin-message-card">
+
+                            <div class="admin-message-top">
+                                <div>
+                                    <h3>{{ msg['name'] }}</h3>
+                                    <a href="mailto:{{ msg['email'] }}">
+                                        {{ msg['email'] }}
+                                    </a>
+                                </div>
+
+                                <span class="admin-message-id">
+                                    #{{ msg['id'] }}
+                                </span>
+                            </div>
+
+                            <div class="admin-message-details">
+
+                                <p>
+                                    <strong>Subject:</strong>
+                                    {{ msg['subject'] or 'No subject provided' }}
+                                </p>
+
+                                <p>
+                                    <strong>Received:</strong>
+                                    <time>{{ msg['created_at'] or 'Date unavailable' }}</time>
+                                </p>
+
+                                <div class="admin-message-body">
+                                    <strong>Message</strong>
+                                    <p>{{ msg['message'] }}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="admin-message-actions">
+                                <form
+                                    action="{{ url_for('delete_message', message_id=msg['id']) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to permanently delete this message?');">
+
+                                    <button type="submit"
+                                            class="admin-delete-btn">
+                                        Delete Message
+                                    </button>
+
+                                </form>
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="admin-empty">
+                        <h3>
+                            {% if search %}
+                                No matching messages found
+                            {% else %}
+                                No messages yet
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            {% if search %}
+                                Try another name, email, or subject.
+                            {% else %}
+                                Messages received through your contact form
+                                will appear here.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Gnapika Kota. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
